@@ -27,6 +27,7 @@
   --info:      #00aaff;
   --fan-c:     #00ccff;
   --heat-c:    #ff6633;
+  --humid-c:   #38bdf8;
   --led-c:     #ffee55;
   --pump-c:    #44aaff;
   --mono:      'Share Tech Mono', monospace;
@@ -217,14 +218,14 @@ header {
   align-items: start;
 }
 
-/* ── SENSORS GRID ── */
+/* ── SENSORS GRID (4개 센서에 맞춰 4열 구성) ── */
 .sensors-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .sensors-grid { grid-template-columns: repeat(2, 1fr); }
   .top-row { grid-template-columns: 1fr; }
 }
@@ -862,21 +863,6 @@ header {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-/* not-configured banner */
-.not-configured {
-  text-align: center;
-  padding: 60px 20px;
-  font-family: var(--mono);
-  color: var(--text3);
-  font-size: 13px;
-  line-height: 2;
-}
-
-.not-configured .big {
-  font-size: 32px;
-  margin-bottom: 10px;
-}
 </style>
 </head>
 <body>
@@ -1024,9 +1010,7 @@ header {
 
 <!-- User firebase config (gitignored) -->
 <script>
-// Inline config fallback: 먼저 firebase-config.js 에서 FIREBASE_CONFIG 를 읽고,
-// 없으면 localStorage 저장 값을 사용합니다.
-var FIREBASE_CONFIG = null; // will be set by firebase-config.js if exists
+var FIREBASE_CONFIG = null;
 </script>
 <script src="firebase-config.js" onerror="window._configFileMissing=true"></script>
 
@@ -1066,7 +1050,6 @@ var FIREBASE_CONFIG = null; // will be set by firebase-config.js if exists
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    // grid
     ctx.strokeStyle = 'rgba(0,255,136,0.04)';
     ctx.lineWidth = 1;
     const gSize = 60;
@@ -1077,7 +1060,6 @@ var FIREBASE_CONFIG = null; // will be set by firebase-config.js if exists
       ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
     }
 
-    // particles + connections
     particles.forEach((p, i) => {
       p.x += p.vx; p.y += p.vy;
       if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
@@ -1126,13 +1108,12 @@ function switchTab(mod) {
   currentModule = mod;
 }
 
-// ── SENSOR META ───────────────────────────────────────────────
+// ── SENSOR META (DHT11, 조도, 토양습도 4종) ────────────────────
 const SENSOR_META = {
-  temperature:  { label: '온도',    icon: '🌡', unit: '°C',  min: 0,  max: 50,  color: '#ff6633' },
-  air_humidity: { label: '습도',    icon: '💧', unit: '%',   min: 0,  max: 100, color: '#00ccff' },
-  illuminance:  { label: '조도',    icon: '☀️', unit: 'lux', min: 0,  max: 1000,color: '#ffee55' },
-  soil_moisture:{ label: '토양수분', icon: '🌱', unit: '%',   min: 0,  max: 100, color: '#44dd88' },
-  water_level:  { label: '수위',    icon: '🪣', unit: '%',   min: 0,  max: 100, color: '#44aaff' },
+  temperature:  { label: '온도',    icon: '🌡', unit: '°C',  min: 0,  max: 50,   color: '#ff6633' },
+  air_humidity: { label: '습도',    icon: '💧', unit: '%',   min: 0,  max: 100,  color: '#00ccff' },
+  illuminance:  { label: '조도',    icon: '☀️', unit: 'lux', min: 0,  max: 1000, color: '#ffee55' },
+  soil_moisture:{ label: '토양수분', icon: '🌱', unit: '%',   min: 0,  max: 100,  color: '#44dd88' },
 };
 
 const RULE_ICONS = {
@@ -1177,12 +1158,13 @@ function updateSensorCard(modId, key, val) {
   }
 }
 
-// ── BUILD ACTUATORS ───────────────────────────────────────────
+// ── BUILD ACTUATORS (DC팬, 히터, 초음파가습기, 조명, 워터펌프 5종) ──
 const ACT_META = {
-  fan:    { label: '냉각 팬',   icon: '🌀', color: '#00ccff', hasSlider: true,  sliderKey: 'fan_speed' },
-  heater: { label: '히터',     icon: '🔥', color: '#ff6633', hasSlider: false },
-  led:    { label: 'LED 조명', icon: '💡', color: '#ffee55', hasSlider: true,  sliderKey: 'led_brightness' },
-  pump:   { label: '워터 펌프', icon: '💦', color: '#44aaff', hasSlider: false },
+  fan:        { label: '환기 팬 (DC)', icon: '🌀', color: '#00ccff', hasSlider: true,  sliderKey: 'fan_speed' },
+  heater:     { label: '히터',        icon: '🔥', color: '#ff6633', hasSlider: false },
+  humidifier: { label: '초음파가습기', icon: '💨', color: '#38bdf8', hasSlider: false },
+  led:        { label: 'LED 조명',    icon: '💡', color: '#ffee55', hasSlider: true,  sliderKey: 'led_brightness' },
+  pump:       { label: '워터 펌프',    icon: '💦', color: '#44aaff', hasSlider: false },
 };
 
 function buildActuators(modId) {
@@ -1195,8 +1177,8 @@ function buildActuators(modId) {
           id="sl-${modId}-${key}"
           oninput="onSliderInput('${modId}','${key}','${meta.sliderKey}',this.value)"
           onchange="writeSlider('${modId}','${key}','${meta.sliderKey}',this.value)">
-        <span class="act-slider-val" id="slv-${modId}-${key}">80</span>
-      </div>` : `<div class="act-sub" id="act-sub-${modId}-${key}">—</div>`;
+        <span class="act-slider-val" id="slv-${modId}-${key}">80%</span>
+      </div>` : '';
 
     container.innerHTML += `
       <div class="actuator-row">
@@ -1334,7 +1316,6 @@ function subscribeAll() {
     });
   });
 
-  // connection state
   db.ref('.info/connected').on('value', snap => {
     if (snap.val()) {
       setFirebaseStatus('connected', 'CONNECTED');
@@ -1382,10 +1363,10 @@ function applyModuleData(mod, data) {
     autoState.className = 'toggle-state' + (data.auto_mode ? ' on' : '');
   }
 
-  // actuators
+  // actuators (humidifier 포함 5종 동기화)
   if (data.actuators) {
     const acts = data.actuators;
-    ['fan','heater','led','pump'].forEach(key => {
+    ['fan','heater','humidifier','led','pump'].forEach(key => {
       if (acts[key] !== undefined) updateActuator(mod, key, acts[key]);
     });
     if (acts.fan_speed !== undefined) updateSlider(mod, 'fan', 'fan_speed', acts.fan_speed);
@@ -1414,7 +1395,6 @@ function toggleAuto(mod, val) {
 }
 
 function toggleActuator(mod, key, val) {
-  // optimistic
   updateActuator(mod, key, val);
   writeDB(`farm/modules/${mod}/actuators/${key}`, val)
     .catch(() => { updateActuator(mod, key, !val); showToast('쓰기 실패', true); });
@@ -1453,7 +1433,6 @@ function saveRule(mod, key) {
 
 // ── CONFIG MODAL ──────────────────────────────────────────────
 function openCfgModal() {
-  // pre-fill from localStorage
   const saved = getSavedConfig();
   if (saved) {
     ['apiKey','authDomain','databaseURL','projectId'].forEach(k => {
@@ -1501,20 +1480,17 @@ function showToast(msg, isErr) {
 (function boot() {
   setFirebaseStatus('', '연결 대기');
 
-  // Priority 1: firebase-config.js 에서 FIREBASE_CONFIG
   if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     initFirebase(FIREBASE_CONFIG);
     return;
   }
 
-  // Priority 2: localStorage
   const saved = getSavedConfig();
   if (saved && saved.apiKey) {
     initFirebase(saved);
     return;
   }
 
-  // Priority 3: 설정 모달 안내
   setFirebaseStatus('error', '미설정');
   setTimeout(() => openCfgModal(), 400);
 })();
