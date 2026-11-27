@@ -3,63 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AreYouIoT — Smart Farm</title>
+<title>AreYouIoT — Smart Farm Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:        #030d07;
-  --bg2:       #071410;
-  --panel:     #0b1f17;
-  --panel2:    #0f2820;
-  --border:    #1a4030;
-  --border2:   #0d2e20;
-  --accent:    #00ff88;
-  --accent2:   #00cc66;
-  --accent3:   #00ff44;
-  --dim:       #1a5c3a;
-  --text:      #c8f0dc;
-  --text2:     #7ab898;
-  --text3:     #3d7a58;
-  --warn:      #ffaa00;
-  --danger:    #ff4444;
-  --info:      #00aaff;
-  --fan-c:     #00ccff;
-  --heat-c:    #ff6633;
-  --humid-c:   #38bdf8;
-  --led-c:     #ffee55;
-  --pump-c:    #44aaff;
-  --mono:      'Share Tech Mono', monospace;
-  --sans:      'Noto Sans KR', sans-serif;
+  --bg-base:     #070b14;
+  --bg-glow-1:   rgba(16, 185, 129, 0.12);
+  --bg-glow-2:   rgba(56, 189, 248, 0.10);
+  --surface:     rgba(15, 23, 42, 0.68);
+  --surface-2:   rgba(30, 41, 59, 0.55);
+  --border:      rgba(148, 163, 184, 0.14);
+  --border-hi:   rgba(16, 185, 129, 0.45);
+  --text-main:   #f1f5f9;
+  --text-sub:    #94a3b8;
+  --text-muted:  #64748b;
+  --emerald:     #10b981;
+  --emerald-lt:  #34d399;
+  --danger:      #ef4444;
+  --warn:        #f59e0b;
+  --sans:        'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:        'JetBrains Mono', monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 15% 10%, var(--bg-glow-1), transparent 40%),
+    radial-gradient(circle at 85% 85%, var(--bg-glow-2), transparent 45%);
+  color: var(--text-main);
   font-family: var(--sans);
   font-size: 14px;
   min-height: 100vh;
-  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── CANVAS BACKGROUND ── */
-#bg-canvas {
-  position: fixed; inset: 0;
-  z-index: 0;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-/* ── LAYOUT ── */
 .app {
-  position: relative;
-  z-index: 1;
-  max-width: 1440px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px 48px;
+  padding: 24px 24px 56px;
 }
 
 /* ── HEADER ── */
@@ -67,590 +55,736 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0 16px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  padding: 16px 22px;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 24px;
   gap: 16px;
   flex-wrap: wrap;
 }
 
-.logo {
+.brand {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.logo-icon {
+.brand-icon {
   width: 42px; height: 42px;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(6,182,212,0.18));
+  border: 1px solid rgba(52,211,153,0.35);
   display: grid;
   place-items: center;
   font-size: 20px;
-  box-shadow: 0 0 12px rgba(0,255,136,0.3);
-  background: rgba(0,255,136,0.05);
-  flex-shrink: 0;
 }
 
-.logo-text {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--text3);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  line-height: 1.6;
-}
-
-.logo-text strong {
-  display: block;
-  font-family: var(--mono);
-  font-size: 18px;
-  color: var(--accent);
-  letter-spacing: 0.05em;
-  text-shadow: 0 0 20px rgba(0,255,136,0.5);
-}
-
-.header-status {
+.brand-title {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 10px;
 }
 
-#firebase-status {
+.brand-title h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.module-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald-lt);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.brand-meta {
   display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-chip {
+  display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--text3);
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
 }
 
-#firebase-status .dot {
+.status-chip .dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--text3);
-  transition: background 0.3s, box-shadow 0.3s;
+  background: var(--text-muted);
 }
 
-#firebase-status.connected .dot {
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+.status-chip.online .dot,
+.status-chip.connected .dot {
+  background: var(--emerald-lt);
+  box-shadow: 0 0 8px var(--emerald);
   animation: pulse 2s infinite;
 }
 
-#firebase-status.error .dot { background: var(--danger); }
+.status-chip.online,
+.status-chip.connected {
+  color: var(--emerald-lt);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.status-chip.offline .dot,
+.status-chip.error .dot {
+  background: var(--danger);
+}
+
+.status-chip.offline,
+.status-chip.error {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
 
 @keyframes pulse {
-  0%,100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
   50%      { opacity: 0.4; }
 }
 
-.ts-badge {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text3);
-  padding: 4px 10px;
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  letter-spacing: 0.05em;
-}
-
-/* ── MODULE TABS ── */
-.module-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0;
-}
-
-.tab-btn {
-  font-family: var(--mono);
+  color: var(--text-sub);
+  font-family: var(--sans);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--text3);
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 20px 10px;
+  font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-  position: relative;
-  top: 1px;
+  transition: all 0.2s ease;
 }
 
-.tab-btn:hover { color: var(--text2); }
-
-.tab-btn.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  text-shadow: 0 0 12px rgba(0,255,136,0.4);
+.icon-btn:hover {
+  border-color: var(--border-hi);
+  color: var(--text-main);
+  background: rgba(30, 41, 59, 0.9);
 }
 
-.tab-btn .tab-status {
-  display: inline-block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--text3);
-  margin-left: 7px;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
+.icon-btn.spinning svg {
+  animation: spin 0.7s linear infinite;
 }
 
-.tab-btn .tab-status.online {
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
-  animation: pulse 2s infinite;
+@keyframes spin {
+  100% { transform: rotate(360deg); }
 }
 
-/* ── MODULE PANEL ── */
-.module-view { display: none; }
-.module-view.active { display: block; }
-
-/* ── TOP ROW ── */
-.top-row {
+/* ── TOP SECTION: SENSORS + AUTO MODE ── */
+.top-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  margin-bottom: 20px;
-  align-items: start;
+  grid-template-columns: 1fr 240px;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
-/* ── SENSORS GRID (4개 센서에 맞춰 4열 구성) ── */
+@media (max-width: 1060px) {
+  .top-grid { grid-template-columns: 1fr; }
+}
+
 .sensors-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 16px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 820px) {
   .sensors-grid { grid-template-columns: repeat(2, 1fr); }
-  .top-row { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 520px) {
-  .sensors-grid { grid-template-columns: 1fr 1fr; }
-}
-
-/* ── SENSOR CARD ── */
 .sensor-card {
-  background: var(--panel);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 16px 18px 14px;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.3s;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.sensor-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent-color, var(--accent)), transparent);
-  opacity: 0.6;
+.sensor-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(148, 163, 184, 0.28);
 }
 
-.sensor-card:hover { border-color: var(--border); }
-
-.sensor-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--text3);
-  text-transform: uppercase;
-  margin-bottom: 10px;
+.sensor-top {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-.sensor-label .s-icon { font-size: 13px; }
+.sensor-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
 
-.sensor-value {
+.sensor-badge {
   font-family: var(--mono);
-  font-size: 32px;
-  font-weight: 400;
-  color: var(--accent);
-  line-height: 1;
-  transition: color 0.4s;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-muted);
 }
 
-.sensor-value .unit {
-  font-size: 14px;
-  color: var(--text3);
-  margin-left: 3px;
+/* Radial Ring */
+.ring-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  margin: 4px 0 12px;
 }
 
-.sensor-bar {
-  margin-top: 10px;
-  height: 3px;
-  background: var(--border2);
-  border-radius: 2px;
-  overflow: hidden;
+.ring-svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
 }
 
-.sensor-bar-fill {
-  height: 100%;
-  border-radius: 2px;
-  background: var(--accent);
-  transition: width 0.6s ease;
-  box-shadow: 0 0 6px var(--accent);
+.ring-bg {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.12);
+  stroke-width: 8;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--ring-color, var(--emerald));
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ring-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.ring-unit {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
 }
 
 .sensor-range {
+  width: 100%;
   display: flex;
   justify-content: space-between;
-  margin-top: 5px;
   font-family: var(--mono);
-  font-size: 9px;
-  color: var(--text3);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-/* ── AUTO MODE TOGGLE ── */
-.auto-panel {
-  background: var(--panel);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 16px 20px;
-  min-width: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.auto-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--text3);
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.toggle-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.toggle {
-  position: relative;
-  width: 52px; height: 28px;
-  cursor: pointer;
-}
-
-.toggle input { display: none; }
-
-.toggle-track {
-  position: absolute;
-  inset: 0;
-  border-radius: 14px;
-  background: var(--border);
+/* ── AUTO MODE CARD ── */
+.auto-card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border);
-  transition: background 0.3s, box-shadow 0.3s;
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.toggle input:checked + .toggle-track {
-  background: rgba(0,255,136,0.15);
-  border-color: var(--accent);
-  box-shadow: 0 0 10px rgba(0,255,136,0.3);
+.auto-card.is-auto {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.10);
 }
 
-.toggle-thumb {
-  position: absolute;
-  top: 4px; left: 4px;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: var(--text3);
-  transition: transform 0.25s, background 0.3s;
+.auto-header {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-sub);
 }
 
-.toggle input:checked ~ .toggle-thumb {
-  transform: translateX(24px);
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-}
-
-.toggle-state {
+.auto-mode-label {
   font-family: var(--mono);
-  font-size: 13px;
-  color: var(--text3);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 10px 0 4px;
+  color: var(--text-sub);
   transition: color 0.3s;
 }
 
-.toggle-state.on { color: var(--accent); text-shadow: 0 0 10px rgba(0,255,136,0.5); }
-
-/* ── BOTTOM GRID ── */
-.bottom-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 16px;
+.auto-card.is-auto .auto-mode-label {
+  color: var(--emerald-lt);
 }
 
-@media (max-width: 800px) {
+.auto-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Modern Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 58px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.switch input { display: none; }
+
+.switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.8);
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--emerald);
+  border-color: var(--emerald-lt);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.switch input:checked ~ .switch-thumb {
+  transform: translateX(28px);
+}
+
+/* ── BOTTOM GRID: ACTUATORS & RULES ── */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+}
+
+@media (max-width: 920px) {
   .bottom-grid { grid-template-columns: 1fr; }
 }
 
-/* ── ACTUATORS PANEL ── */
 .panel {
-  background: var(--panel);
-  border: 1px solid var(--border2);
-  border-radius: 10px;
-  padding: 18px 20px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
 
 .panel-title {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--text3);
-  text-transform: uppercase;
-  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.panel-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border2);
+.panel-hint {
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
-/* ── ACTUATOR ROWS ── */
-.actuator-row {
+/* ── ACTUATOR LIST ── */
+.actuators-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.25s ease;
+}
+
+.actuators-list.locked {
+  opacity: 0.65;
+}
+
+.act-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border2);
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  transition: border-color 0.25s, background 0.25s;
 }
 
-.actuator-row:last-child { border-bottom: none; }
+.act-item.active {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.07);
+}
 
 .act-icon {
-  width: 36px; height: 36px;
-  border-radius: 8px;
+  width: 40px; height: 40px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  font-size: 16px;
-  background: var(--border2);
-  border: 1px solid var(--border2);
-  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  font-size: 18px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
-.act-icon.active {
-  background: rgba(0,255,136,0.08);
-  border-color: var(--act-color, var(--accent));
-  box-shadow: 0 0 10px rgba(0,255,136,0.2);
+.act-item.active .act-icon {
+  border-color: var(--act-color, var(--emerald));
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
 }
 
-.act-info {
+.act-body {
   flex: 1;
   min-width: 0;
 }
 
-.act-name {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--text2);
-  margin-bottom: 3px;
-}
-
-.act-sub {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text3);
-}
-
-/* slider */
-.act-slider-wrap {
+.act-top-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.act-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.act-state-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.act-item.active .act-state-text {
+  color: var(--emerald-lt);
+  font-weight: 600;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .act-slider {
   -webkit-appearance: none;
   width: 100%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--border);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
   outline: none;
   cursor: pointer;
 }
 
 .act-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px; height: 14px;
+  width: 15px; height: 15px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 6px var(--accent);
+  background: var(--emerald-lt);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
   cursor: pointer;
 }
 
-.act-slider-val {
+.slider-val {
   font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent);
-  min-width: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  min-width: 38px;
   text-align: right;
 }
 
-/* ── RULES PANEL ── */
-.rules-grid {
-  display: grid;
-  gap: 10px;
+/* Compact Switch for Actuators */
+.switch-sm {
+  width: 46px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
-.rule-row {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 8px;
-  padding: 12px 14px;
+.switch-sm .switch-thumb {
+  width: 18px; height: 18px;
+  top: 2px; left: 2px;
 }
 
-.rule-header {
+.switch-sm input:checked ~ .switch-thumb {
+  transform: translateX(22px);
+}
+
+/* ── CONTROL RULES ── */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rule-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.rule-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.rule-name {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text2);
-  text-transform: uppercase;
+.rule-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-
-.rule-enabled-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.rule-chk { display: none; }
-
-.rule-chk-track {
-  width: 32px; height: 18px;
-  border-radius: 9px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  position: relative;
-  transition: background 0.25s, border-color 0.25s;
-}
-
-.rule-chk:checked + .rule-chk-track {
-  background: rgba(0,255,136,0.12);
-  border-color: var(--accent);
-}
-
-.rule-chk-thumb {
-  position: absolute;
-  top: 2px; left: 2px;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--text3);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.rule-chk:checked ~ .rule-chk-thumb {
-  transform: translateX(14px);
-  background: var(--accent);
-}
-
-.rule-inputs {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.rule-field {
+.rule-target-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.rule-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+@media (max-width: 560px) {
+  .rule-form { grid-template-columns: 1fr 1fr; }
+}
+
+.field-box {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.rule-field label {
+.field-box label {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  color: var(--text3);
-  text-transform: uppercase;
+  font-size: 10px;
+  color: var(--text-muted);
 }
 
-.rule-field input {
-  background: var(--panel);
+.field-box input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid var(--border);
-  border-radius: 5px;
-  color: var(--accent);
+  color: var(--text-main);
   font-family: var(--mono);
   font-size: 13px;
-  padding: 6px 8px;
-  width: 100%;
   outline: none;
   transition: border-color 0.2s;
 }
 
-.rule-field input:focus { border-color: var(--accent2); }
+.field-box input:focus {
+  border-color: var(--emerald);
+}
 
-.rule-save-btn {
-  margin-top: 12px;
-  width: 100%;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: rgba(0,255,136,0.06);
-  border: 1px solid var(--accent2);
-  border-radius: 5px;
-  padding: 8px;
+.save-btn {
+  padding: 7px 14px;
+  height: 33px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--emerald-lt);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
+  transition: all 0.2s;
+  white-space: nowrap;
 }
 
-.rule-save-btn:hover {
-  background: rgba(0,255,136,0.12);
-  box-shadow: 0 0 10px rgba(0,255,136,0.2);
+.save-btn:hover {
+  background: var(--emerald);
+  color: #052e16;
 }
 
-.rule-save-btn:active { transform: scale(0.98); }
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+  width: min(460px, 100%);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.modal-note {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.modal-field label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.modal-field input {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #070b14;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-family: var(--mono);
+  font-size: 13px;
+  outline: none;
+}
+
+.modal-field input:focus { border-color: var(--emerald); }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+}
+
+.btn-primary {
+  background: var(--emerald);
+  color: #052e16;
+}
 
 /* ── TOAST ── */
 #toast {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: 24px;
+  right: 24px;
   z-index: 9999;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  background: var(--panel2);
-  border: 1px solid var(--accent2);
-  border-radius: 7px;
-  padding: 10px 18px;
-  color: var(--accent);
-  box-shadow: 0 0 20px rgba(0,255,136,0.2);
+  font-size: 13px;
+  font-weight: 500;
+  background: #0f172a;
+  border: 1px solid var(--emerald);
+  border-radius: 10px;
+  padding: 11px 18px;
+  color: var(--text-main);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition: opacity 0.25s, transform 0.25s;
   pointer-events: none;
 }
@@ -659,221 +793,15 @@ header {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* ── SCAN ANIMATION ── */
-@keyframes scanline {
-  0%   { top: -4px; }
-  100% { top: 100%; }
-}
-
-.scan-wrap {
-  position: relative;
-  overflow: hidden;
-}
-
-.scanline {
-  position: absolute;
-  left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(0,255,136,0.15), transparent);
-  animation: scanline 6s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ── STATUS indicator ── */
-.module-status-badge {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-  color: var(--text3);
-  background: var(--bg2);
-}
-
-.module-status-badge.online {
-  border-color: var(--accent2);
-  color: var(--accent);
-  background: rgba(0,255,136,0.07);
-}
-
-.module-status-badge.offline {
-  border-color: #3d1010;
-  color: var(--danger);
-  background: rgba(255,50,50,0.05);
-}
-
-/* ── Module header row ── */
-.module-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border2);
-}
-
-.module-name {
-  font-family: var(--mono);
-  font-size: 16px;
-  color: var(--text);
-  letter-spacing: 0.04em;
-}
-
-.module-fw {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text3);
-  margin-left: auto;
-}
-
-.module-updated {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text3);
-}
-
-/* ── CONFIG modal ── */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(4px);
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-overlay.open { display: flex; }
-
-.modal {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px 30px;
-  width: min(480px, 94vw);
-  box-shadow: 0 0 60px rgba(0,255,136,0.08);
-}
-
-.modal-title {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.modal-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.modal-field label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text3);
-  text-transform: uppercase;
-}
-
-.modal-field input {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 13px;
-  padding: 9px 12px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.modal-field input:focus { border-color: var(--accent2); }
-
-.modal-note {
-  font-size: 11px;
-  color: var(--text3);
-  margin-bottom: 20px;
-  line-height: 1.6;
-  border-left: 2px solid var(--border);
-  padding-left: 12px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.btn {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 9px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s;
-}
-
-.btn-ghost {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text3);
-}
-
-.btn-ghost:hover { border-color: var(--text3); color: var(--text); }
-
-.btn-primary {
-  background: rgba(0,255,136,0.1);
-  border: 1px solid var(--accent2);
-  color: var(--accent);
-}
-
-.btn-primary:hover {
-  background: rgba(0,255,136,0.18);
-  box-shadow: 0 0 14px rgba(0,255,136,0.2);
-}
-
-.cfg-btn {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 5px;
-  cursor: pointer;
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text3);
-  transition: all 0.2s;
-}
-
-.cfg-btn:hover { border-color: var(--accent2); color: var(--accent); }
-
-/* scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
-
 <!-- CONFIG MODAL -->
 <div class="modal-overlay" id="cfg-modal">
   <div class="modal">
-    <div class="modal-title">🔧 Firebase 설정</div>
-    <p class="modal-note">firebase-config.js 파일이 없거나 직접 입력하고 싶을 때 사용하세요. 입력값은 브라우저에만 저장됩니다 (localStorage).</p>
+    <div class="modal-title">Firebase 연동 설정</div>
+    <p class="modal-note">firebase-config.js 파일이 없는 경우 직접 입력하세요. 입력한 설정은 현재 브라우저(localStorage)에만 안전하게 저장됩니다.</p>
     <div class="modal-field">
       <label>API Key</label>
       <input type="text" id="cfg-apiKey" placeholder="AIzaSy...">
@@ -892,7 +820,7 @@ header {
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeCfgModal()">취소</button>
-      <button class="btn btn-primary" onclick="saveCfgModal()">저장 &amp; 연결</button>
+      <button class="btn btn-primary" onclick="saveCfgModal()">저장 및 연결</button>
     </div>
   </div>
 </div>
@@ -903,539 +831,444 @@ header {
 <div class="app">
   <!-- HEADER -->
   <header>
-    <div class="logo">
-      <div class="logo-icon">🌿</div>
-      <div class="logo-text">
-        <strong>AreYouIoT</strong>
-        Smart Farm Control Panel
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <div class="brand-title">
+          <h1>AreYouIoT Smart Farm</h1>
+          <span class="module-pill" id="mod-name">상추 1번</span>
+        </div>
+        <div class="brand-meta">
+          <span id="mod-fw">FW v1.0.0</span>
+          <span>•</span>
+          <span id="mod-updated">최근 갱신: 대기 중</span>
+        </div>
       </div>
     </div>
-    <div class="header-status">
-      <div id="firebase-status">
+
+    <div class="header-controls">
+      <div class="status-chip offline" id="device-status">
         <span class="dot"></span>
-        <span id="firebase-status-text">연결 중...</span>
+        <span id="device-status-text">DEVICE OFFLINE</span>
       </div>
-      <div class="ts-badge" id="clock">--:--:--</div>
-      <button class="cfg-btn" onclick="openCfgModal()">⚙ 설정</button>
+      <div class="status-chip" id="firebase-status">
+        <span class="dot"></span>
+        <span id="firebase-status-text">DB 연결 중...</span>
+      </div>
+      <button class="icon-btn" id="sync-btn" onclick="forceSync()" title="Firebase에서 최신 데이터 즉시 불러오기">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+        새로고침
+      </button>
+      <button class="icon-btn" onclick="openCfgModal()">⚙ 설정</button>
     </div>
   </header>
 
-  <!-- MODULE TABS -->
-  <div class="module-tabs">
-    <button class="tab-btn active" id="tab-m01" onclick="switchTab('module_01')">
-      상추 1번 <span class="tab-status" id="tab-dot-module_01"></span>
-    </button>
-    <button class="tab-btn" id="tab-m02" onclick="switchTab('module_02')">
-      상추 2번 <span class="tab-status" id="tab-dot-module_02"></span>
-    </button>
-  </div>
+  <!-- TOP GRID: 4 SENSORS + AUTO MODE -->
+  <div class="top-grid">
+    <div class="sensors-grid" id="sensors-grid"></div>
 
-  <!-- MODULE 01 -->
-  <div class="module-view active scan-wrap" id="view-module_01">
-    <div class="scanline"></div>
-    <div class="module-header">
-      <span class="module-name" id="name-module_01">상추 1번</span>
-      <span class="module-status-badge offline" id="status-module_01">OFFLINE</span>
-      <span class="module-fw" id="fw-module_01">fw —</span>
-      <span class="module-updated" id="upd-module_01">updated —</span>
-    </div>
-    <div class="top-row">
-      <div class="sensors-grid" id="sensors-module_01">
-        <!-- filled by JS -->
+    <div class="auto-card" id="auto-card">
+      <div class="auto-header">Operation Mode</div>
+      <div>
+        <div class="auto-mode-label" id="auto-mode-label">MANUAL</div>
+        <div class="auto-desc" id="auto-desc">수동 제어 활성화됨</div>
       </div>
-      <div class="auto-panel">
-        <div class="auto-label">AUTO<br>MODE</div>
-        <div class="toggle-wrap">
-          <label class="toggle">
-            <input type="checkbox" id="auto-module_01" onchange="toggleAuto('module_01', this.checked)">
-            <div class="toggle-track"></div>
-            <div class="toggle-thumb"></div>
-          </label>
-          <div class="toggle-state" id="auto-state-module_01">OFF</div>
-        </div>
-      </div>
-    </div>
-    <div class="bottom-grid">
-      <div class="panel">
-        <div class="panel-title">actuators</div>
-        <div id="actuators-module_01"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">control rules</div>
-        <div class="rules-grid" id="rules-module_01"></div>
-      </div>
+      <label class="switch">
+        <input type="checkbox" id="auto-toggle" onchange="toggleAuto(this.checked)">
+        <div class="switch-track"></div>
+        <div class="switch-thumb"></div>
+      </label>
     </div>
   </div>
 
-  <!-- MODULE 02 -->
-  <div class="module-view scan-wrap" id="view-module_02">
-    <div class="scanline"></div>
-    <div class="module-header">
-      <span class="module-name" id="name-module_02">상추 2번</span>
-      <span class="module-status-badge offline" id="status-module_02">OFFLINE</span>
-      <span class="module-fw" id="fw-module_02">fw —</span>
-      <span class="module-updated" id="upd-module_02">updated —</span>
+  <!-- BOTTOM GRID: ACTUATORS + CONTROL RULES -->
+  <div class="bottom-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">⚡ 액추에이터 제어</div>
+        <span class="panel-hint" id="act-lock-hint">개별 스위치 및 출력 조절</span>
+      </div>
+      <div class="actuators-list" id="actuators-list"></div>
     </div>
-    <div class="top-row">
-      <div class="sensors-grid" id="sensors-module_02"></div>
-      <div class="auto-panel">
-        <div class="auto-label">AUTO<br>MODE</div>
-        <div class="toggle-wrap">
-          <label class="toggle">
-            <input type="checkbox" id="auto-module_02" onchange="toggleAuto('module_02', this.checked)">
-            <div class="toggle-track"></div>
-            <div class="toggle-thumb"></div>
-          </label>
-          <div class="toggle-state" id="auto-state-module_02">OFF</div>
-        </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🎛️ 자동화 임계값 규칙</div>
+        <span class="panel-hint">AUTO 모드 기준 범위</span>
       </div>
-    </div>
-    <div class="bottom-grid">
-      <div class="panel">
-        <div class="panel-title">actuators</div>
-        <div id="actuators-module_02"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">control rules</div>
-        <div class="rules-grid" id="rules-module_02"></div>
-      </div>
+      <div class="rules-list" id="rules-list"></div>
     </div>
   </div>
-
-</div><!-- /app -->
+</div>
 
 <!-- Firebase SDK (compat) -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-<!-- User firebase config (gitignored) -->
 <script>
 var FIREBASE_CONFIG = null;
 </script>
 <script src="firebase-config.js" onerror="window._configFileMissing=true"></script>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   SMART FARM DASHBOARD  —  Main Script
-   ═══════════════════════════════════════════════════════════════ */
+const MODULE_ID = 'module_01';
+const DB_PATH   = `farm/modules/${MODULE_ID}`;
+const RING_CIRCUMFERENCE = 2 * Math.PI * 46; // r = 46 -> ~289.02
 
-// ── CANVAS BACKGROUND (grid + particles) ──────────────────────
-(function() {
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
-  const N = 40;
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-
-  function mkParticle() {
-    return {
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      r: Math.random() * 1.5 + 0.5,
-      a: Math.random() * 0.6 + 0.2
-    };
-  }
-
-  function init() {
-    resize();
-    particles = Array.from({length: N}, mkParticle);
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    ctx.strokeStyle = 'rgba(0,255,136,0.04)';
-    ctx.lineWidth = 1;
-    const gSize = 60;
-    for (let x = 0; x < W; x += gSize) {
-      ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke();
-    }
-    for (let y = 0; y < H; y += gSize) {
-      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-    }
-
-    particles.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(0,255,136,${p.a})`;
-      ctx.fill();
-
-      for (let j = i+1; j < particles.length; j++) {
-        const q = particles[j];
-        const d = Math.hypot(p.x-q.x, p.y-q.y);
-        if (d < 140) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(0,255,136,${0.12 * (1-d/140)})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-    });
-
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', resize);
-  init(); draw();
-})();
-
-// ── CLOCK ─────────────────────────────────────────────────────
-setInterval(() => {
-  const now = new Date();
-  document.getElementById('clock').textContent =
-    now.toLocaleTimeString('ko-KR', {hour12: false});
-}, 1000);
-
-// ── TAB SWITCHING ─────────────────────────────────────────────
-var currentModule = 'module_01';
-function switchTab(mod) {
-  document.querySelectorAll('.module-view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('view-' + mod).classList.add('active');
-  const tabMap = { module_01: 'tab-m01', module_02: 'tab-m02' };
-  document.getElementById(tabMap[mod]).classList.add('active');
-  currentModule = mod;
-}
-
-// ── SENSOR META (DHT11, 조도, 토양습도 4종) ────────────────────
-const SENSOR_META = {
-  temperature:  { label: '온도',    icon: '🌡', unit: '°C',  min: 0,  max: 50,   color: '#ff6633' },
-  air_humidity: { label: '습도',    icon: '💧', unit: '%',   min: 0,  max: 100,  color: '#00ccff' },
-  illuminance:  { label: '조도',    icon: '☀️', unit: 'lux', min: 0,  max: 1000, color: '#ffee55' },
-  soil_moisture:{ label: '토양수분', icon: '🌱', unit: '%',   min: 0,  max: 100,  color: '#44dd88' },
+// ── 1. SENSORS CONFIG (DHT11, 조도, 토양습도) ──────────────────
+const SENSORS = {
+  temperature:   { label: '대기 온도', tag: 'DHT11', icon: '🌡️', unit: '°C',  min: 0, max: 50,   color: '#f97316' },
+  air_humidity:  { label: '대기 습도', tag: 'DHT11', icon: '💧', unit: '%',   min: 0, max: 100,  color: '#38bdf8' },
+  illuminance:   { label: '조도',     tag: 'CDS',   icon: '☀️', unit: 'lux', min: 0, max: 1000, color: '#facc15' },
+  soil_moisture: { label: '토양 수분', tag: 'SOIL',  icon: '🌱', unit: '%',   min: 0, max: 100,  color: '#10b981' },
 };
 
-const RULE_ICONS = {
-  temperature:  '🌡',
-  air_humidity: '💧',
-  illuminance:  '☀️',
-  soil_moisture:'🌱',
-};
-
-// ── BUILD SENSOR CARDS ─────────────────────────────────────────
-function buildSensors(modId) {
-  const container = document.getElementById('sensors-' + modId);
-  container.innerHTML = '';
-  Object.entries(SENSOR_META).forEach(([key, meta]) => {
-    container.innerHTML += `
-      <div class="sensor-card" style="--accent-color:${meta.color}" id="sc-${modId}-${key}">
-        <div class="sensor-label">
-          <span class="s-icon">${meta.icon}</span>
-          ${meta.label}
+function renderSensors() {
+  const grid = document.getElementById('sensors-grid');
+  grid.innerHTML = Object.entries(SENSORS).map(([key, s]) => `
+    <div class="sensor-card">
+      <div class="sensor-top">
+        <span class="sensor-title">${s.icon} ${s.label}</span>
+        <span class="sensor-badge">${s.tag}</span>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 112 112">
+          <circle class="ring-bg" cx="56" cy="56" r="46"></circle>
+          <circle class="ring-fg" id="ring-${key}" cx="56" cy="56" r="46" style="--ring-color:${s.color}"></circle>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-val" id="val-${key}">—</span>
+          <span class="ring-unit">${s.unit}</span>
         </div>
-        <div class="sensor-value" id="sv-${modId}-${key}">
-          —<span class="unit">${meta.unit}</span>
-        </div>
-        <div class="sensor-bar"><div class="sensor-bar-fill" id="sb-${modId}-${key}" style="width:0%;background:${meta.color};box-shadow:0 0 6px ${meta.color}40"></div></div>
-        <div class="sensor-range">
-          <span>${meta.min}${meta.unit}</span>
-          <span>${meta.max}${meta.unit}</span>
-        </div>
-      </div>`;
-  });
+      </div>
+      <div class="sensor-range">
+        <span>MIN ${s.min}${s.unit}</span>
+        <span>MAX ${s.max}${s.unit}</span>
+      </div>
+    </div>
+  `).join('');
 }
 
-function updateSensorCard(modId, key, val) {
-  const meta = SENSOR_META[key];
+function updateSensorUI(key, rawVal) {
+  const meta = SENSORS[key];
   if (!meta) return;
-  const svEl = document.getElementById(`sv-${modId}-${key}`);
-  const sbEl = document.getElementById(`sb-${modId}-${key}`);
-  if (svEl) svEl.innerHTML = `${Number(val).toFixed(key==='illuminance'?0:1)}<span class="unit">${meta.unit}</span>`;
-  if (sbEl) {
-    const pct = Math.min(100, Math.max(0, (val - meta.min) / (meta.max - meta.min) * 100));
-    sbEl.style.width = pct + '%';
+  const num = Number(rawVal) || 0;
+  const valEl  = document.getElementById(`val-${key}`);
+  const ringEl = document.getElementById(`ring-${key}`);
+
+  if (valEl) {
+    valEl.textContent = key === 'illuminance' ? Math.round(num) : num.toFixed(1);
+  }
+  if (ringEl) {
+    const ratio = Math.min(1, Math.max(0, (num - meta.min) / (meta.max - meta.min)));
+    const offset = RING_CIRCUMFERENCE * (1 - ratio);
+    ringEl.style.strokeDashoffset = offset;
   }
 }
 
-// ── BUILD ACTUATORS (DC팬, 히터, 초음파가습기, 조명, 워터펌프 5종) ──
-const ACT_META = {
-  fan:        { label: '환기 팬 (DC)', icon: '🌀', color: '#00ccff', hasSlider: true,  sliderKey: 'fan_speed' },
-  heater:     { label: '히터',        icon: '🔥', color: '#ff6633', hasSlider: false },
-  humidifier: { label: '초음파가습기', icon: '💨', color: '#38bdf8', hasSlider: false },
-  led:        { label: 'LED 조명',    icon: '💡', color: '#ffee55', hasSlider: true,  sliderKey: 'led_brightness' },
-  pump:       { label: '워터 펌프',    icon: '💦', color: '#44aaff', hasSlider: false },
+// ── 2. ACTUATORS CONFIG (5종) ─────────────────────────────────
+const ACTUATORS = {
+  fan:        { label: '환기 팬 (DC 모터)', icon: '🌀', color: '#38bdf8', sliderKey: 'fan_speed' },
+  heater:     { label: '히터',             icon: '🔥', color: '#f97316' },
+  humidifier: { label: '초음파 가습기',     icon: '💨', color: '#22d3ee' },
+  led:        { label: '생장 LED 조명',     icon: '💡', color: '#facc15', sliderKey: 'led_brightness' },
+  pump:       { label: '워터 펌프',         icon: '💦', color: '#60a5fa' },
 };
 
-function buildActuators(modId) {
-  const container = document.getElementById('actuators-' + modId);
-  container.innerHTML = '';
-  Object.entries(ACT_META).forEach(([key, meta]) => {
-    const sliderHtml = meta.hasSlider ? `
-      <div class="act-slider-wrap">
-        <input type="range" class="act-slider" min="0" max="100" value="80"
-          id="sl-${modId}-${key}"
-          oninput="onSliderInput('${modId}','${key}','${meta.sliderKey}',this.value)"
-          onchange="writeSlider('${modId}','${key}','${meta.sliderKey}',this.value)">
-        <span class="act-slider-val" id="slv-${modId}-${key}">80%</span>
-      </div>` : '';
-
-    container.innerHTML += `
-      <div class="actuator-row">
-        <div class="act-icon" id="ai-${modId}-${key}" style="--act-color:${meta.color}">${meta.icon}</div>
-        <div class="act-info">
-          <div class="act-name">${meta.label}</div>
-          ${meta.hasSlider ? '' : `<div class="act-sub" id="act-sub-${modId}-${key}">—</div>`}
+function renderActuators() {
+  const list = document.getElementById('actuators-list');
+  list.innerHTML = Object.entries(ACTUATORS).map(([key, a]) => `
+    <div class="act-item" id="act-item-${key}" style="--act-color:${a.color}">
+      <div class="act-icon">${a.icon}</div>
+      <div class="act-body">
+        <div class="act-top-row">
+          <span class="act-name">${a.label}</span>
+          <span class="act-state-text" id="act-state-${key}">OFF</span>
         </div>
-        ${sliderHtml}
-        <label class="toggle" style="width:44px;height:24px">
-          <input type="checkbox" id="act-${modId}-${key}"
-            onchange="toggleActuator('${modId}','${key}',this.checked)">
-          <div class="toggle-track" style="border-radius:12px"></div>
-          <div class="toggle-thumb" style="top:3px;left:3px;width:16px;height:16px"></div>
+        ${a.sliderKey ? `
+          <div class="slider-row">
+            <input type="range" class="act-slider" min="0" max="100" value="0"
+              id="slider-${key}"
+              oninput="previewSlider('${key}', this.value)"
+              onchange="commitSlider('${a.sliderKey}', this.value)">
+            <span class="slider-val" id="slider-val-${key}">0%</span>
+          </div>
+        ` : ''}
+      </div>
+      <label class="switch switch-sm">
+        <input type="checkbox" id="chk-${key}" onchange="toggleActuator('${key}', this.checked)">
+        <div class="switch-track"></div>
+        <div class="switch-thumb"></div>
+      </label>
+    </div>
+  `).join('');
+}
+
+function updateActuatorUI(key, isOn) {
+  const item = document.getElementById(`act-item-${key}`);
+  const chk  = document.getElementById(`chk-${key}`);
+  const st   = document.getElementById(`act-state-${key}`);
+  if (item) item.classList.toggle('active', !!isOn);
+  if (chk)  chk.checked = !!isOn;
+  if (st)   st.textContent = isOn ? 'RUNNING' : 'OFF';
+}
+
+function updateSliderUI(key, val) {
+  const sl  = document.getElementById(`slider-${key}`);
+  const slv = document.getElementById(`slider-val-${key}`);
+  // 사용자가 드래그 중일 때는 덮어쓰지 않음
+  if (sl && document.activeElement !== sl) sl.value = val;
+  if (slv) slv.textContent = `${val}%`;
+}
+
+// ── 3. CONTROL RULES CONFIG ───────────────────────────────────
+const RULES = {
+  temperature:   { label: '온도 제어',     target: '히터 / 환기팬', unit: '°C',  icon: '🌡️' },
+  air_humidity:  { label: '습도 제어',     target: '가습기 / 환기팬', unit: '%', icon: '💧' },
+  illuminance:   { label: '조도 제어',     target: 'LED 조명',     unit: 'lux', icon: '☀️' },
+  soil_moisture: { label: '토양수분 제어', target: '워터 펌프',     unit: '%',   icon: '🌱' },
+};
+
+function renderRules() {
+  const list = document.getElementById('rules-list');
+  list.innerHTML = Object.entries(RULES).map(([key, r]) => `
+    <div class="rule-card">
+      <div class="rule-head">
+        <div class="rule-title">
+          <span>${r.icon} ${r.label}</span>
+          <span class="rule-target-hint">→ ${r.target}</span>
+        </div>
+        <label class="switch switch-sm" title="규칙 활성화">
+          <input type="checkbox" id="rule-en-${key}" onchange="toggleRule('${key}', this.checked)">
+          <div class="switch-track"></div>
+          <div class="switch-thumb"></div>
         </label>
-      </div>`;
-  });
-}
-
-function updateActuator(modId, key, val) {
-  const icon = document.getElementById(`ai-${modId}-${key}`);
-  const chk  = document.getElementById(`act-${modId}-${key}`);
-  const sub  = document.getElementById(`act-sub-${modId}-${key}`);
-  if (icon) { if(val) icon.classList.add('active'); else icon.classList.remove('active'); }
-  if (chk)  { chk.checked = !!val; }
-  if (sub)  { sub.textContent = val ? 'ON' : 'OFF'; }
-}
-
-function updateSlider(modId, key, sliderKey, val) {
-  const sl  = document.getElementById(`sl-${modId}-${key}`);
-  const slv = document.getElementById(`slv-${modId}-${key}`);
-  if (sl)  sl.value = val;
-  if (slv) slv.textContent = val + '%';
-}
-
-// ── BUILD CONTROL RULES ───────────────────────────────────────
-const RULE_KEYS = ['temperature','air_humidity','illuminance','soil_moisture'];
-const RULE_LABELS = {
-  temperature:   { name: '온도', unit: '°C' },
-  air_humidity:  { name: '습도', unit: '%'  },
-  illuminance:   { name: '조도', unit: 'lux'},
-  soil_moisture: { name: '토양수분', unit: '%'},
-};
-
-function buildRules(modId) {
-  const container = document.getElementById('rules-' + modId);
-  container.innerHTML = '';
-  RULE_KEYS.forEach(key => {
-    const rl = RULE_LABELS[key];
-    container.innerHTML += `
-      <div class="rule-row" id="rr-${modId}-${key}">
-        <div class="rule-header">
-          <div class="rule-name">${RULE_ICONS[key]} ${rl.name}</div>
-          <label class="rule-enabled-toggle" title="활성화">
-            <input type="checkbox" class="rule-chk" id="ren-${modId}-${key}"
-              onchange="toggleRule('${modId}','${key}',this.checked)">
-            <div class="rule-chk-track"></div>
-            <div class="rule-chk-thumb"></div>
-          </label>
+      </div>
+      <div class="rule-form">
+        <div class="field-box">
+          <label>MIN (${r.unit})</label>
+          <input type="number" id="rule-min-${key}">
         </div>
-        <div class="rule-inputs">
-          <div class="rule-field">
-            <label>MIN (${rl.unit})</label>
-            <input type="number" id="rmin-${modId}-${key}" placeholder="—">
-          </div>
-          <div class="rule-field">
-            <label>MAX (${rl.unit})</label>
-            <input type="number" id="rmax-${modId}-${key}" placeholder="—">
-          </div>
-          <div class="rule-field">
-            <label>Cooldown (s)</label>
-            <input type="number" id="rcd-${modId}-${key}" placeholder="—">
-          </div>
+        <div class="field-box">
+          <label>MAX (${r.unit})</label>
+          <input type="number" id="rule-max-${key}">
         </div>
-        <button class="rule-save-btn" onclick="saveRule('${modId}','${key}')">저장</button>
-      </div>`;
-  });
+        <div class="field-box">
+          <label>COOLDOWN (초)</label>
+          <input type="number" id="rule-cd-${key}">
+        </div>
+        <button class="save-btn" onclick="saveRule('${key}')">적용</button>
+      </div>
+    </div>
+  `).join('');
 }
 
-function updateRule(modId, key, data) {
-  const enEl  = document.getElementById(`ren-${modId}-${key}`);
-  const minEl = document.getElementById(`rmin-${modId}-${key}`);
-  const maxEl = document.getElementById(`rmax-${modId}-${key}`);
-  const cdEl  = document.getElementById(`rcd-${modId}-${key}`);
-  if (enEl && data.enabled !== undefined) enEl.checked = data.enabled;
-  if (minEl && data.target_min !== undefined) minEl.value = data.target_min;
-  if (maxEl && data.target_max !== undefined) maxEl.value = data.target_max;
-  if (cdEl  && data.cooldown_sec !== undefined) cdEl.value  = data.cooldown_sec;
+function updateRuleUI(key, data) {
+  if (!data) return;
+  const enEl  = document.getElementById(`rule-en-${key}`);
+  const minEl = document.getElementById(`rule-min-${key}`);
+  const maxEl = document.getElementById(`rule-max-${key}`);
+  const cdEl  = document.getElementById(`rule-cd-${key}`);
+
+  if (enEl && data.enabled !== undefined) enEl.checked = !!data.enabled;
+  // 사용자가 숫자를 수정 중인 입력창은 포커스 해제 전까지 보호
+  if (minEl && document.activeElement !== minEl && data.target_min !== undefined) minEl.value = data.target_min;
+  if (maxEl && document.activeElement !== maxEl && data.target_max !== undefined) maxEl.value = data.target_max;
+  if (cdEl  && document.activeElement !== cdEl  && data.cooldown_sec !== undefined) cdEl.value = data.cooldown_sec;
 }
 
-// ── INIT UI ───────────────────────────────────────────────────
-['module_01','module_02'].forEach(mod => {
-  buildSensors(mod);
-  buildActuators(mod);
-  buildRules(mod);
-});
+// 초기 DOM 렌더링
+renderSensors();
+renderActuators();
+renderRules();
 
-// ── FIREBASE ──────────────────────────────────────────────────
-var db = null;
-var fbRefs = {};
+// ── 4. FIREBASE REALTIME SYNC ─────────────────────────────────
+let db = null;
+let moduleRef = null;
 
-function setFirebaseStatus(state, text) {
+function setFbStatus(state, text) {
   const el = document.getElementById('firebase-status');
   const tx = document.getElementById('firebase-status-text');
-  el.className = '';
-  el.classList.add(state);
+  el.className = `status-chip ${state}`;
   tx.textContent = text;
 }
 
 function initFirebase(config) {
   try {
     if (firebase.apps.length) firebase.app().delete();
-  } catch(e) {}
+  } catch (e) {}
+
   try {
     firebase.initializeApp(config);
     db = firebase.database();
-    subscribeAll();
-    setFirebaseStatus('connected', 'CONNECTED');
-    showToast('Firebase 연결됨 ✓');
-  } catch(e) {
-    setFirebaseStatus('error', 'ERROR');
-    showToast('Firebase 연결 실패: ' + e.message, true);
-  }
-}
 
-function subscribeAll() {
-  ['module_01','module_02'].forEach(mod => {
-    const ref = db.ref('farm/modules/' + mod);
-    if (fbRefs[mod]) fbRefs[mod].off();
-    fbRefs[mod] = ref;
-    ref.on('value', snap => {
-      const data = snap.val();
-      if (!data) return;
-      applyModuleData(mod, data);
+    // 연결 상태 모니터링
+    db.ref('.info/connected').on('value', snap => {
+      if (snap.val() === true) {
+        setFbStatus('connected', 'DB CONNECTED');
+      } else {
+        setFbStatus('error', 'DB DISCONNECTED');
+      }
     });
-  });
 
-  db.ref('.info/connected').on('value', snap => {
-    if (snap.val()) {
-      setFirebaseStatus('connected', 'CONNECTED');
-    } else {
-      setFirebaseStatus('error', 'DISCONNECTED');
-    }
-  });
+    // module_01 실시간 구독
+    if (moduleRef) moduleRef.off();
+    moduleRef = db.ref(DB_PATH);
+    moduleRef.on('value', snap => {
+      const data = snap.val();
+      if (data) applyDataToUI(data);
+    }, err => {
+      setFbStatus('error', 'READ ERROR');
+      showToast('데이터 수신 오류: ' + err.message, true);
+    });
+
+    showToast('Firebase 실시간 동기화 시작');
+  } catch (e) {
+    setFbStatus('error', 'INIT ERROR');
+    showToast('연결 실패: ' + e.message, true);
+  }
 }
 
-function applyModuleData(mod, data) {
-  // meta
+// 강제 수동 동기화 (새로고침 버튼)
+function forceSync() {
+  if (!db) { showToast('Firebase가 연결되지 않았습니다.', true); return; }
+  const btn = document.getElementById('sync-btn');
+  btn.classList.add('spinning');
+  db.ref(DB_PATH).once('value')
+    .then(snap => {
+      if (snap.val()) applyDataToUI(snap.val());
+      showToast('최신 상태로 동기화되었습니다.');
+    })
+    .catch(err => showToast('동기화 실패: ' + err.message, true))
+    .finally(() => setTimeout(() => btn.classList.remove('spinning'), 400));
+}
+
+function applyDataToUI(data) {
+  // 1) Meta 정보
   if (data.meta) {
-    const nm = data.meta.name || mod;
-    document.getElementById(`name-${mod}`).textContent = nm;
-    document.getElementById(`fw-${mod}`).textContent = 'fw ' + (data.meta.fw_version || '—');
-    const stEl = document.getElementById(`status-${mod}`);
-    const online = data.meta.status === 'online';
-    stEl.textContent = online ? 'ONLINE' : 'OFFLINE';
-    stEl.className = 'module-status-badge ' + (online ? 'online' : 'offline');
-    const dotEl = document.getElementById(`tab-dot-${mod}`);
-    if (dotEl) { dotEl.className = 'tab-status' + (online ? ' online' : ''); }
+    document.getElementById('mod-name').textContent = data.meta.name || MODULE_ID;
+    document.getElementById('mod-fw').textContent   = `FW v${data.meta.fw_version || '1.0.0'}`;
+    const isOnline = data.meta.status === 'online';
+    const devChip = document.getElementById('device-status');
+    const devText = document.getElementById('device-status-text');
+    devChip.className = `status-chip ${isOnline ? 'online' : 'offline'}`;
+    devText.textContent = isOnline ? 'DEVICE ONLINE' : 'DEVICE OFFLINE';
   }
 
-  // sensors
+  // 2) Sensors 데이터 및 갱신 시각
   if (data.sensors) {
     Object.entries(data.sensors).forEach(([k, v]) => {
       if (k === 'updated_at') {
-        const updEl = document.getElementById(`upd-${mod}`);
-        if (updEl && v) {
-          const d = new Date(v * 1000);
-          updEl.textContent = 'updated ' + d.toLocaleTimeString('ko-KR',{hour12:false});
+        const updEl = document.getElementById('mod-updated');
+        if (v && Number(v) > 0) {
+          // 초 단위(10자리)와 밀리초 단위(13자리) 모두 자동 대응
+          const ms = Number(v) < 1e12 ? Number(v) * 1000 : Number(v);
+          const timeStr = new Date(ms).toLocaleTimeString('ko-KR', { hour12: false });
+          updEl.textContent = `최근 갱신: ${timeStr}`;
+        } else {
+          updEl.textContent = '최근 갱신: 기록 없음';
         }
         return;
       }
-      updateSensorCard(mod, k, v);
+      updateSensorUI(k, v);
     });
   }
 
-  // auto_mode
-  const autoChk = document.getElementById(`auto-${mod}`);
-  const autoState = document.getElementById(`auto-state-${mod}`);
-  if (autoChk && data.auto_mode !== undefined) {
-    autoChk.checked = data.auto_mode;
-    autoState.textContent = data.auto_mode ? 'AUTO' : 'MANUAL';
-    autoState.className = 'toggle-state' + (data.auto_mode ? ' on' : '');
+  // 3) Auto Mode 상태
+  if (data.auto_mode !== undefined) {
+    const isAuto = !!data.auto_mode;
+    document.getElementById('auto-toggle').checked = isAuto;
+    document.getElementById('auto-card').classList.toggle('is-auto', isAuto);
+    document.getElementById('auto-mode-label').textContent = isAuto ? 'AUTO' : 'MANUAL';
+    document.getElementById('auto-desc').textContent = isAuto
+      ? '임계값 규칙에 따라 자동 제어 중'
+      : '대시보드에서 직접 수동 제어 가능';
+    document.getElementById('actuators-list').classList.toggle('locked', isAuto);
+    document.getElementById('act-lock-hint').textContent = isAuto
+      ? 'AUTO 모드 동작 중 (수동 조작 시 덮어써질 수 있음)'
+      : '개별 스위치 및 출력 조절';
   }
 
-  // actuators (humidifier 포함 5종 동기화)
+  // 4) Actuators 상태
   if (data.actuators) {
-    const acts = data.actuators;
-    ['fan','heater','humidifier','led','pump'].forEach(key => {
-      if (acts[key] !== undefined) updateActuator(mod, key, acts[key]);
+    const a = data.actuators;
+    ['fan', 'heater', 'humidifier', 'led', 'pump'].forEach(key => {
+      if (a[key] !== undefined) updateActuatorUI(key, a[key]);
     });
-    if (acts.fan_speed !== undefined) updateSlider(mod, 'fan', 'fan_speed', acts.fan_speed);
-    if (acts.led_brightness !== undefined) updateSlider(mod, 'led', 'led_brightness', acts.led_brightness);
+    if (a.fan_speed !== undefined) updateSliderUI('fan', a.fan_speed);
+    if (a.led_brightness !== undefined) updateSliderUI('led', a.led_brightness);
   }
 
-  // control_rules
+  // 5) Control Rules
   if (data.control_rules) {
     Object.entries(data.control_rules).forEach(([key, val]) => {
-      updateRule(mod, key, val);
+      updateRuleUI(key, val);
     });
   }
 }
 
-// ── WRITE HELPERS ─────────────────────────────────────────────
-function writeDB(path, value) {
-  if (!db) { showToast('Firebase 미연결', true); return Promise.reject(); }
-  return db.ref(path).set(value);
+// ── 5. DB WRITE HELPERS ───────────────────────────────────────
+function writeDB(subPath, value) {
+  if (!db) { showToast('Firebase 미연결 상태입니다.', true); return Promise.reject(); }
+  return db.ref(`${DB_PATH}/${subPath}`).set(value);
 }
 
-function toggleAuto(mod, val) {
-  writeDB(`farm/modules/${mod}/auto_mode`, val);
-  const stEl = document.getElementById(`auto-state-${mod}`);
-  stEl.textContent = val ? 'AUTO' : 'MANUAL';
-  stEl.className = 'toggle-state' + (val ? ' on' : '');
+function toggleAuto(val) {
+  writeDB('auto_mode', val).catch(() => showToast('모드 변경 실패', true));
 }
 
-function toggleActuator(mod, key, val) {
-  updateActuator(mod, key, val);
-  writeDB(`farm/modules/${mod}/actuators/${key}`, val)
-    .catch(() => { updateActuator(mod, key, !val); showToast('쓰기 실패', true); });
+function toggleActuator(key, val) {
+  updateActuatorUI(key, val);
+  writeDB(`actuators/${key}`, val).catch(() => {
+    updateActuatorUI(key, !val);
+    showToast('액추에이터 제어 실패', true);
+  });
 }
 
-function onSliderInput(mod, key, sliderKey, val) {
-  const slv = document.getElementById(`slv-${mod}-${key}`);
-  if (slv) slv.textContent = val + '%';
+function previewSlider(key, val) {
+  const slv = document.getElementById(`slider-val-${key}`);
+  if (slv) slv.textContent = `${val}%`;
 }
 
-function writeSlider(mod, key, sliderKey, val) {
-  writeDB(`farm/modules/${mod}/actuators/${sliderKey}`, Number(val));
+function commitSlider(sliderKey, val) {
+  writeDB(`actuators/${sliderKey}`, Number(val)).catch(() => showToast('출력 조절 실패', true));
 }
 
-function toggleRule(mod, key, val) {
-  writeDB(`farm/modules/${mod}/control_rules/${key}/enabled`, val)
-    .catch(() => showToast('쓰기 실패', true));
+function toggleRule(key, val) {
+  writeDB(`control_rules/${key}/enabled`, val).catch(() => showToast('규칙 상태 변경 실패', true));
 }
 
-function saveRule(mod, key) {
-  const minV = Number(document.getElementById(`rmin-${mod}-${key}`).value);
-  const maxV = Number(document.getElementById(`rmax-${mod}-${key}`).value);
-  const cdV  = Number(document.getElementById(`rcd-${mod}-${key}`).value);
-  const en   = document.getElementById(`ren-${mod}-${key}`).checked;
+function saveRule(key) {
+  const minV = Number(document.getElementById(`rule-min-${key}`).value);
+  const maxV = Number(document.getElementById(`rule-max-${key}`).value);
+  const cdV  = Number(document.getElementById(`rule-cd-${key}`).value);
+  const en   = document.getElementById(`rule-en-${key}`).checked;
 
-  if (minV >= maxV) { showToast('MIN < MAX 조건 확인!', true); return; }
+  if (minV >= maxV) {
+    showToast('MIN 값은 MAX 값보다 작아야 합니다.', true);
+    return;
+  }
 
-  writeDB(`farm/modules/${mod}/control_rules/${key}`, {
+  writeDB(`control_rules/${key}`, {
     enabled: en,
     target_min: minV,
     target_max: maxV,
     cooldown_sec: cdV
-  }).then(() => showToast(`[${key}] 규칙 저장됨 ✓`))
-    .catch(() => showToast('저장 실패', true));
+  })
+    .then(() => showToast(`${RULES[key].label} 규칙이 저장되었습니다.`))
+    .catch(() => showToast('규칙 저장 실패', true));
 }
 
-// ── CONFIG MODAL ──────────────────────────────────────────────
+// ── 6. CONFIG MODAL & BOOT ────────────────────────────────────
 function openCfgModal() {
   const saved = getSavedConfig();
   if (saved) {
-    ['apiKey','authDomain','databaseURL','projectId'].forEach(k => {
+    ['apiKey', 'authDomain', 'databaseURL', 'projectId'].forEach(k => {
       const el = document.getElementById('cfg-' + k);
       if (el && saved[k]) el.value = saved[k];
     });
@@ -1454,45 +1287,41 @@ function saveCfgModal() {
     databaseURL: document.getElementById('cfg-databaseURL').value.trim(),
     projectId:   document.getElementById('cfg-projectId').value.trim(),
   };
-  if (!cfg.apiKey || !cfg.databaseURL) { showToast('필수 항목을 입력하세요', true); return; }
+  if (!cfg.apiKey || !cfg.databaseURL) {
+    showToast('API Key와 Database URL을 모두 입력하세요.', true);
+    return;
+  }
   localStorage.setItem('fb_cfg', JSON.stringify(cfg));
   closeCfgModal();
   initFirebase(cfg);
 }
 
 function getSavedConfig() {
-  try { return JSON.parse(localStorage.getItem('fb_cfg')); } catch(e) { return null; }
+  try { return JSON.parse(localStorage.getItem('fb_cfg')); } catch (e) { return null; }
 }
 
-// ── TOAST ─────────────────────────────────────────────────────
-var toastTimer;
-function showToast(msg, isErr) {
+let toastTimer;
+function showToast(msg, isErr = false) {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.style.borderColor = isErr ? 'var(--danger)' : 'var(--accent2)';
-  t.style.color = isErr ? 'var(--danger)' : 'var(--accent)';
+  t.style.borderColor = isErr ? 'var(--danger)' : 'var(--emerald)';
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
-// ── BOOT ──────────────────────────────────────────────────────
 (function boot() {
-  setFirebaseStatus('', '연결 대기');
-
   if (typeof FIREBASE_CONFIG !== 'undefined' && FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
     initFirebase(FIREBASE_CONFIG);
     return;
   }
-
   const saved = getSavedConfig();
   if (saved && saved.apiKey) {
     initFirebase(saved);
     return;
   }
-
-  setFirebaseStatus('error', '미설정');
-  setTimeout(() => openCfgModal(), 400);
+  setFbStatus('error', 'DB 미설정');
+  setTimeout(openCfgModal, 350);
 })();
 </script>
 </body>
